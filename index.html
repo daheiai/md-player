@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MD 回放器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage">
+    <aside class="control-panel" aria-label="尺寸控制">
+      <div class="preset-row">
+        <button type="button" data-preset="16:9">16:9</button>
+        <button type="button" data-preset="4:3">4:3</button>
+        <button type="button" data-preset="1:1">1:1</button>
+        <button type="button" data-preset="9:16">9:16</button>
+        <button type="button" data-preset="full">满</button>
+      </div>
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="查找">
+        <button id="searchPrev" type="button">↑</button>
+        <button id="searchNext" type="button">↓</button>
+      </div>
+      <div id="searchCount" class="search-count">0/0</div>
+      <label>宽 <input id="widthControl" type="range" min="42" max="94" value="60"></label>
+      <label>高 <input id="heightControl" type="range" min="36" max="90" value="44"></label>
+      <label>字 <input id="fontControl" type="range" min="14" max="30" value="17"></label>
+    </aside>
+
+    <label class="file-picker" for="fileInput">
+      选择 .md
+      <input id="fileInput" type="file" accept=".md,text/markdown,text/plain">
+    </label>
+
+    <section id="terminal" class="terminal-window" tabindex="0" hidden>
+      <div class="terminal-chrome" aria-hidden="true">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+      </div>
+      <div id="terminalContent" class="terminal-content"></div>
+    </section>
+  </main>
+
+  <script src="settings.js"></script>
+  <script src="renderer.js"></script>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
